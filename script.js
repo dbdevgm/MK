@@ -194,9 +194,12 @@ function renderPlaylist() {
         btn.className = "music-track-btn";
         btn.setAttribute("role", "menuitem");
 
-        const isActive = isPlaying && index === currentTrackIndex;
+        const isCurrent = index === currentTrackIndex;
+        const isActive = isPlaying && isCurrent;
         if (isActive) {
             btn.classList.add("active");
+        } else if (isCurrent) {
+            btn.classList.add("selected");
         }
 
         const titleSpan = document.createElement("span");
