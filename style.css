@@ -795,6 +795,12 @@ body {
     font-weight: 500;
 }
 
+.music-track-btn.selected {
+    background: rgba(74, 152, 216, 0.14);
+    color: #1f4b73;
+    font-weight: 500;
+}
+
 .music-track-title {
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -1116,6 +1122,6 @@ body {
     .intro-card-text {
         font-size: 0.96rem;
         line-height: 1.78;
-        text-align: justify;
+        text-align: left;
     }
 }
