@@ -501,8 +501,10 @@ body {
 
 .letter-body {
     --pad-x: 2.25rem;
-    font-family: 'Merriweather', 'Lora', serif;
-    font-size: 1.02rem;
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 1.06rem;
+    font-weight: 400;
     line-height: var(--line-h);
     color: var(--ink-color);
     text-align: justify;
@@ -520,7 +522,7 @@ body {
         transparent var(--line-h)
     );
     background-size: 100% var(--line-h);
-    background-position: 0 0;
+    background-position: 0 -2px;
 }
 
 .letter-paper .text-center {
@@ -546,6 +548,12 @@ body {
     font-family: 'Dancing Script', cursive;
     font-size: 1.85rem;
     color: #8f6830;
+}
+
+.emoji-normal {
+    font-style: normal;
+    display: inline;
+    white-space: nowrap;
 }
 
 .close-letter-btn {
@@ -662,7 +670,7 @@ body {
 
 @media (max-width: 520px) {
     .letter-paper {
-        --line-h: 1.65rem;
+        --line-h: 1.7rem;
         padding: 1.75rem 1.35rem 2.25rem;
         max-height: 88vh;
         -webkit-overflow-scrolling: touch;
@@ -672,7 +680,7 @@ body {
     }
     .letter-body {
         --pad-x: 1.35rem;
-        font-size: 0.85rem;
+        font-size: 0.94rem;
         line-height: var(--line-h);
         text-align: justify;
         background-size: 100% var(--line-h);
@@ -687,7 +695,7 @@ body {
         );
     }
     .letter-body p {
-        font-size: 0.84rem;
+        font-size: 0.94rem;
         text-indent: 1.25rem;
     }
     .letter-signature {
