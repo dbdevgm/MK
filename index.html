@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello!</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;1,300&family=Dancing+Script:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Merriweather:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="ambient-bg"></div>
+
+    <audio id="bgMusic" preload="auto"></audio>
+
+    <main class="scene" id="envelopeScene">
+        <div class="envelope-wrapper" id="envelope">
+            <div class="envelope-back"></div>
+
+            <div class="letter-peek">
+                <div class="letter-peek-lines">
+                    <div class="letter-peek-line" style="width: 45%; margin-bottom: 6px;"></div>
+                    <div class="letter-peek-line"></div>
+                    <div class="letter-peek-line" style="width: 90%;"></div>
+                    <div class="letter-peek-line" style="width: 82%;"></div>
+                    <div class="letter-peek-line" style="width: 95%;"></div>
+                </div>
+            </div>
+
+            <div class="envelope-front-left"></div>
+            <div class="envelope-front-right"></div>
+            <div class="envelope-front-bottom"></div>
+
+            <div class="envelope-flap">
+                <div class="envelope-flap-shape"></div>
+            </div>
+
+            <div class="seal-container" id="sealContainer">
+                <button type="button" class="wax-seal-btn" id="waxSealBtn" aria-label="Chạm vào dấu ấn để mở thư">
+                    <svg class="seal-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/>
+                    </svg>
+                </button>
+
+                <div class="password-popover collapsed" id="passwordPopover">
+                    <div class="password-input-group">
+                        <input
+                            type="password"
+                            id="passwordInput"
+                            class="password-input"
+                            placeholder="Nhập mật khẩu..."
+                            autocomplete="off"
+                        >
+                        <button type="button" id="unlockBtn" class="unlock-btn">Mở</button>
+                    </div>
+                    <div class="password-hint">Gợi ý: M...K...</div>
+                    <div class="error-msg" id="errorMsg"></div>
+                </div>
+            </div>
+        </div>
+
+        <p class="hint-caption" id="hintCaption">Chạm vào dấu ấn sáp ở giữa để mở bức thư<br>Lưu ý có nhạc nha</p>
+    </main>
+
+    <section class="letter-modal-overlay" id="letterModal" aria-hidden="true">
+        <div class="intro-card" id="introCard">
+            <p class="intro-card-text" id="introCardText"></p>
+            <button type="button" class="intro-next-btn" id="openMainLetterBtn">
+                Đọc thư <span aria-hidden="true">→</span>
+            </button>
+        </div>
+
+        <div class="letter-stage" id="letterStage">
+            <article class="letter-paper">
+                <h1 class="letter-title" id="letterTitle"></h1>
+
+                <div class="letter-body" id="letterBody"></div>
+
+                <div class="letter-signature" id="letterSignature"></div>
+
+                <div class="text-center">
+                    <button type="button" class="close-letter-btn" id="closeLetterBtn">
+                        <span>↩</span> Gấp thư lại
+                    </button>
+                </div>
+            </article>
+
+            <div class="ps-anchor" id="psAnchor">
+                <button
+                    type="button"
+                    class="ps-tab-btn"
+                    id="psTabBtn"
+                    aria-expanded="false"
+                    aria-controls="psNoteCard"
+                >
+                    P.s
+                </button>
+
+                <aside class="ps-note-card" id="psNoteCard" aria-hidden="true">
+                    <div class="ps-note-header">
+                        <span class="ps-note-label">P.s</span>
+                        <button type="button" class="ps-close-btn" id="psCloseBtn" aria-label="Đóng P.s">×</button>
+                    </div>
+                    <p class="ps-note-body" id="psNoteBody"></p>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <div class="music-widget" id="musicWidget">
+        <div class="music-playlist-popover" id="musicPlaylistPopover" role="menu" aria-label="Danh sách bài hát">
+            <div class="music-playlist-header">Danh sách nhạc</div>
+            <ul class="music-playlist" id="musicPlaylist"></ul>
+        </div>
+
+        <button type="button" class="music-control" id="musicBtn" aria-label="Bật hoặc tắt nhạc nền" aria-expanded="false">
+            <span class="music-disc" aria-hidden="true">♪</span>
+            <span id="musicBtnText">Bật nhạc</span>
+        </button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
