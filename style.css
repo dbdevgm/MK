@@ -1116,6 +1116,6 @@ body {
     .intro-card-text {
         font-size: 0.96rem;
         line-height: 1.78;
-        text-align: left;
+        text-align: justify;
     }
 }
