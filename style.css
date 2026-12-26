@@ -238,8 +238,10 @@ body {
         conic-gradient(
             from 305deg,
             #3fc1f9 0deg,
+            #76a6f4 105deg,
             #ab8eef 205deg,
-            #38bdf8 360deg
+            #6ea6f7 295deg,
+            #3fc1f9 360deg
         );
     box-shadow:
         0 8px 20px rgba(59, 91, 180, 0.30),
