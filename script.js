@@ -503,9 +503,24 @@ function renderDecryptedLetter(data) {
 
     if (letterBodyEl) {
         letterBodyEl.innerHTML = "";
+        const emojiRegex = /(\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic})*)/gu;
+
         (data.paragraphs || []).forEach((text) => {
             const p = document.createElement("p");
-            p.textContent = text;
+            const parts = String(text).split(emojiRegex);
+
+            parts.forEach((part) => {
+                if (!part) return;
+                if (/\p{Extended_Pictographic}/u.test(part)) {
+                    const span = document.createElement("span");
+                    span.className = "emoji-normal";
+                    span.textContent = part;
+                    p.appendChild(span);
+                } else {
+                    p.appendChild(document.createTextNode(part));
+                }
+            });
+
             letterBodyEl.appendChild(p);
         });
     }
